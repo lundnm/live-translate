@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Japanese or Mandarin in, English captions out: the glasses' speech to text feeds an on-glasses translator, with optional hosted polish of each sentence.">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <meta name="application-name" content="Live Translate">
+  <title>Live Translate</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <main id="app" class="shell" data-app="live-translate">
+
+    <!-- ============================================================ HUD -->
+    <section class="screen home" data-screen="home" aria-label="Live Translate">
+      <header class="hud-top">
+        <span class="route" id="route"><b id="routeSrc">JA</b><i class="route-arrow" aria-hidden="true"></i><b>EN</b></span>
+        <span class="status" id="status" role="status"></span>
+      </header>
+
+      <div class="stage" id="stage">
+        <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+
+        <div class="boot" id="boot">
+          <svg class="boot-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="boot-track" cx="50" cy="50" r="42"/>
+            <circle class="boot-arc" id="bootArc" cx="50" cy="50" r="42"/>
+          </svg>
+          <p class="boot-pct" id="bootPct">0%</p>
+          <p class="boot-msg" id="bootMsg">Loading Japanese translator</p>
+          <p class="boot-sub" id="bootSub">About 110 MB, first time only</p>
+          <button type="button" class="retry" id="retry" hidden>Retry</button>
+        </div>
+
+        <div class="idle" id="idle" hidden>
+          <span class="idle-line" aria-hidden="true"></span>
+          <p>Select <b>Listen</b>, then let them talk</p>
+        </div>
+
+        <ol class="captions" id="captions" aria-live="polite"></ol>
+        <span class="rail" aria-hidden="true"><i></i></span>
+      </div>
+
+      <div class="controls">
+        <div class="listen" id="listenWrap" data-ring="wait">
+          <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="ring-wave w1" cx="24" cy="24" r="14"/>
+            <circle class="ring-wave w2" cx="24" cy="24" r="14"/>
+            <circle class="ring-base" cx="24" cy="24" r="14"/>
+            <circle class="ring-arc" cx="24" cy="24" r="14"/>
+            <circle class="ring-dot" cx="24" cy="24" r="4"/>
+          </svg>
+          <input id="listen" class="listen-input" type="text" aria-label="Listen" placeholder="Listen" autocomplete="off" spellcheck="false">
+        </div>
+        <button type="button" class="ctl chip" id="lang" aria-label="Source language: Japanese">
+          <span class="ctl-big" id="langWord">JA</span><span class="ctl-small" id="langName">Japanese</span>
+        </button>
+        <button type="button" class="ctl" id="polish" aria-label="Polish">
+          <span class="ctl-big">Polish</span><span class="ctl-small" id="polishState">OFF</span>
+        </button>
+        <button type="button" class="ctl" id="check" aria-label="Check: diagnostics">
+          <span class="ctl-big">Check</span><span class="ctl-small">tests</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================== Diagnostics -->
+    <section class="screen diag" data-screen="diag" aria-labelledby="diag-title" hidden>
+      <header class="diag-head">
+        <h1 id="diag-title"><span class="diag-mark" aria-hidden="true"></span>Diagnostics</h1>
+        <p class="summary" id="summary">Dictation JA: NOT RUN · ZH: NOT RUN · Translate: NOT RUN</p>
+        <div class="diag-actions">
+          <input id="dictate" class="dictate" type="text" aria-label="Dictate here" placeholder="Dictate here" autocomplete="off" spellcheck="false">
+          <button type="button" class="act" id="runTest">Run test</button>
+          <button type="button" class="act" id="testMic">Test mic</button>
+        </div>
+      </header>
+
+      <div class="diag-list" id="diagList" tabindex="0" role="region" aria-label="Results">
+        <section class="row">
+          <h2>Dictation <b class="verdict" data-v="none" id="vDict">NOT RUN</b></h2>
+          <p class="hint">Dictate a Japanese phrase, then a Mandarin one.</p>
+          <ol class="results" id="dictResults"></ol>
+        </section>
+
+        <section class="row">
+          <h2>Translator <b class="verdict" data-v="none" id="vTest">NOT RUN</b></h2>
+          <p class="hint">Run test: 1 cold + 3 warm runs per language.</p>
+          <ol class="results" id="testResults"></ol>
+        </section>
+
+        <section class="row">
+          <h2>Live timing <b class="verdict" data-v="none" id="vLive">NOT RUN</b></h2>
+          <p class="fact" id="liveTiming">No captions yet this session.</p>
+        </section>
+
+        <section class="row">
+          <h2>Mic API <b class="verdict" data-v="none" id="vMic">NOT RUN</b></h2>
+          <p class="fact" id="micInfo">Checking…</p>
+        </section>
+
+        <section class="row">
+          <h2>Device <b class="verdict" data-v="none" id="vDevice">UNKNOWN</b></h2>
+          <dl class="facts" id="deviceInfo"></dl>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>

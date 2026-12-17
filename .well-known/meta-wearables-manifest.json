@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "Live Translate",
+  "description": "Japanese or Mandarin in, English captions out: the glasses' speech to text feeds an on-glasses translator, with optional hosted polish of each sentence.",
+  "appearance": {
+    "theme_color": "#2F7DD1",
+    "icon": {
+      "src": "../icon.png",
+      "type": "monochrome"
+    }
+  }
+}
