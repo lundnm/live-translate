@@ -1,0 +1,44 @@
+/* Status line (studio principle 7). Shared base; each app themes it with the
+   --sl-* variables in its own style.css and reserves --sl-room at the top
+   (or bottom) of its layout so the line never overlaps content.
+   Never focusable, never takes input. */
+:root {
+  --sl-size: clamp(18px, 3.4vmin, 22px);   /* 20.4px at 600x600 */
+  --sl-edge: clamp(4px, 1.2vmin, 10px);    /* gap from the display edge */
+  --sl-line: calc(var(--sl-size) * 1.25);
+  --sl-room: calc(var(--sl-edge) + var(--sl-line) + 6px);  /* space an app reserves */
+}
+.sl {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--sl-edge);
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em;
+  block-size: var(--sl-line);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--sl-font, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-size: var(--sl-size);
+  font-weight: var(--sl-weight, 400);
+  line-height: var(--sl-line);
+  letter-spacing: var(--sl-tracking, 0.06em);
+  font-variant-numeric: tabular-nums;
+  color: var(--sl-color, rgba(255, 255, 255, 0.6));
+  text-shadow: var(--sl-glow, none);
+}
+.sl-sep {
+  inline-size: 1px;
+  block-size: 0.8em;
+  background: currentColor;
+  opacity: 0.45;
+}
+.sl[data-temp="none"] .sl-sep,
+.sl[data-temp="none"] .sl-temp { display: none; }
+.sl[data-temp="muted"] .sl-temp { opacity: 0.5; }

@@ -53,6 +53,15 @@ body {
 .shell { position: relative; block-size: var(--app-h); }
 .screen { inline-size: 100%; block-size: var(--app-h); padding: var(--pad); }
 .screen[hidden] { display: none !important; }
+/* r3 status line (AC-13): every screen starts below the top line. */
+.screen { padding-block-start: max(var(--pad), var(--sl-room)); }
+.sl {
+  --sl-font: var(--font);
+  --sl-weight: 500;
+  --sl-tracking: 0.1em;
+  --sl-color: rgba(170, 225, 245, 0.46);   /* dimmer than the oldest caption (0.52) */
+  --sl-glow: 0 0 6px rgba(127, 243, 255, 0.25);
+}
 
 /* Focus is the cursor: always a thick white outline plus a lift. */
 :where(button, input):focus {

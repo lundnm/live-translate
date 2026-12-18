@@ -6,12 +6,14 @@
 const PREFIX = 'live-translate-shell-';
 // Bump on every deploy that changes a precached file; activation deletes
 // older live-translate-shell- caches (never the models cache).
-const CACHE = `${PREFIX}v2`;
+const CACHE = `${PREFIX}v3`;
 const SHELL = [
   './',
   './style.css',
   './app.js',
   './translator-worker.js',
+  './status-line.js',
+  './status-line.css',
   './vendor/transformers.min.js',
   './favicon.png',
 ];
